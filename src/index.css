@@ -1,0 +1,439 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', sans-serif;
+  --font-heading: 'Poppins', sans-serif;
+  --font-nav: 'Outfit', sans-serif;
+  --font-accent: 'Space Grotesk', sans-serif;
+
+  --color-sage-50: #f4f7f4;
+  --color-sage-100: #e3ebe3;
+  --color-sage-200: #c5d9c5;
+  --color-sage-300: #9dbf9d;
+  --color-sage-400: #76a076;
+  --color-sage-500: #568456;
+  --color-sage-600: #426842;
+  --color-sage-700: #365336;
+  --color-sage-800: #2d422d;
+  --color-sage-900: #263726;
+
+  --color-lavender-50: #f5f3ff;
+  --color-lavender-100: #ede9fe;
+  --color-lavender-200: #ddd6fe;
+  --color-lavender-300: #c4b5fd;
+  --color-lavender-400: #a78bfa;
+  --color-lavender-500: #8b5cf6;
+  --color-lavender-600: #7c3aed;
+  --color-lavender-700: #6d28d9;
+  --color-lavender-800: #5b21b6;
+  --color-lavender-900: #4c1d95;
+
+  --color-sand-50: #fdfbf7;
+  --color-sand-100: #f9f5eb;
+  --color-sand-200: #f1ebd4;
+  --color-sand-300: #e7deb5;
+  --color-sand-400: #dcc68f;
+  --color-sand-500: #d0ad6b;
+  --color-sand-600: #b48e52;
+  --color-sand-700: #947242;
+  --color-sand-800: #7a5d3a;
+  --color-sand-900: #644d33;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-breathe: breathe 8s ease-in-out infinite;
+  --animate-shimmer: shimmer 2s linear infinite;
+  --animate-glow: glow 3s ease-in-out infinite;
+  --animate-fadeIn: fadeIn 0.6s ease-out;
+  --animate-slideUp: slideUp 0.5s ease-out;
+  --animate-pulse-soft: pulse-soft 3s ease-in-out infinite;
+}
+
+/* Keyframes */
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes breathe {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.2);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes glow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.15);
+  }
+
+  50% {
+    box-shadow: 0 0 40px rgba(139, 92, 246, 0.3);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-soft {
+
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(-10px) rotate(0deg);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+@keyframes gradient-shift {
+
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes orbit {
+  from {
+    transform: rotate(0deg) translateX(60px) rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg) translateX(60px) rotate(-360deg);
+  }
+}
+
+/* Global Styles */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(118, 160, 118, 0.3) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(118, 160, 118, 0.3);
+  border-radius: 3px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(118, 160, 118, 0.5);
+}
+
+::selection {
+  background: rgba(139, 92, 246, 0.2);
+  color: #4c1d95;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: #1e293b;
+  background-color: var(--color-sand-50);
+  overflow-x: hidden;
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+/* Dark mode */
+body.dark-mode {
+  background-color: #0f1419;
+  color: #e2e8f0;
+}
+
+/* Dark mode readability overrides */
+body.dark-mode {
+  --site-bg: #0f1419;
+  --site-foreground: #f0f4fa;
+  --muted-foreground: #c8d8ec;
+  --glass-bg: rgba(30, 41, 59, 0.65);
+  --border-muted: rgba(148, 163, 184, 0.15);
+}
+
+/* Headings and strong text in dark mode */
+.dark-mode .text-slate-700,
+.dark-mode .text-slate-800,
+.dark-mode .text-slate-900,
+.dark-mode .text-sage-700,
+.dark-mode .text-sage-600,
+.dark-mode h1,
+.dark-mode h2,
+.dark-mode h3,
+.dark-mode h4 {
+  color: var(--site-foreground) !important;
+}
+
+/* Medium-emphasis text */
+.dark-mode .text-slate-500,
+.dark-mode .text-slate-600,
+.dark-mode .text-sage-500 {
+  color: #a8bdd4 !important;
+}
+
+/* Muted / secondary text */
+.dark-mode .text-slate-300,
+.dark-mode .text-slate-400,
+.dark-mode .text-sage-300,
+.dark-mode .text-sage-400,
+.dark-mode .text-lavender-500\/70 {
+  color: var(--muted-foreground) !important;
+}
+
+/* Very subtle text — make slightly brighter */
+.dark-mode .text-slate-200 {
+  color: #e8eff8 !important;
+}
+
+/* Improve contrast for elements that use semi-opaque white backgrounds */
+.dark-mode .bg-white\/80,
+.dark-mode .bg-white\/40,
+.dark-mode .bg-white\/30,
+.dark-mode .bg-white\/50,
+.dark-mode .bg-white\/90,
+.dark-mode .bg-white\/95,
+.dark-mode .bg-white,
+.dark-mode [class*="bg-white/"] {
+  background-color: var(--glass-bg) !important;
+  color: var(--site-foreground) !important;
+  border-color: var(--border-muted) !important;
+}
+
+/* Feature card backgrounds in dark mode */
+.dark-mode [class*="from-rose-50"],
+.dark-mode [class*="from-sky-50"],
+.dark-mode [class*="from-violet-50"],
+.dark-mode [class*="from-amber-50"],
+.dark-mode [class*="from-emerald-50"],
+.dark-mode [class*="from-teal-50"],
+.dark-mode [class*="from-blue-50"],
+.dark-mode [class*="from-pink-50"],
+.dark-mode [class*="from-indigo-50"],
+.dark-mode [class*="from-orange-50"],
+.dark-mode [class*="from-cyan-50"],
+.dark-mode [class*="from-fuchsia-50"],
+.dark-mode [class*="from-yellow-50"],
+.dark-mode [class*="from-purple-50"] {
+  background: var(--glass-bg) !important;
+}
+
+/* Achievement badge backgrounds in dark mode */
+.dark-mode [class*="from-rose-100"],
+.dark-mode [class*="from-blue-100"],
+.dark-mode [class*="from-amber-100"],
+.dark-mode [class*="from-indigo-100"],
+.dark-mode [class*="from-emerald-100"],
+.dark-mode [class*="from-violet-100"],
+.dark-mode [class*="from-pink-100"],
+.dark-mode [class*="from-sky-100"] {
+  background: rgba(30, 41, 59, 0.5) !important;
+  border-color: var(--border-muted) !important;
+}
+
+/* Inputs / placeholders */
+.dark-mode input,
+.dark-mode textarea,
+.dark-mode select {
+  background-color: rgba(30, 41, 59, 0.3);
+  color: var(--site-foreground);
+  border-color: var(--border-muted);
+}
+
+.dark-mode input::placeholder,
+.dark-mode textarea::placeholder {
+  color: rgba(200, 216, 236, 0.5);
+}
+
+.dark-mode input:focus,
+.dark-mode textarea:focus {
+  border-color: rgba(139, 92, 246, 0.5);
+}
+
+/* Make small, subdued helper text more readable */
+.dark-mode .text-xs,
+.dark-mode .text-\[10px\] {
+  color: var(--muted-foreground) !important;
+}
+
+.dark-mode p {
+  color: var(--muted-foreground) !important;
+}
+
+.dark-mode label {
+  color: var(--muted-foreground) !important;
+}
+
+/* Buttons and links should keep their vibrancy */
+.dark-mode .gradient-text {
+  background: linear-gradient(135deg, #76a076, #a78bfa) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+}
+
+/* Dark mode border colors for cards */
+.dark-mode [class*="border-rose-200"],
+.dark-mode [class*="border-sky-200"],
+.dark-mode [class*="border-violet-200"],
+.dark-mode [class*="border-amber-200"],
+.dark-mode [class*="border-emerald-200"],
+.dark-mode [class*="border-teal-200"],
+.dark-mode [class*="border-blue-200"],
+.dark-mode [class*="border-pink-200"],
+.dark-mode [class*="border-indigo-200"],
+.dark-mode [class*="border-orange-200"],
+.dark-mode [class*="border-purple-200"],
+.dark-mode [class*="border-red-200"],
+.dark-mode [class*="border-sage-200"] {
+  border-color: var(--border-muted) !important;
+}
+
+/* Profile settings rows */
+.dark-mode [class*="from-rose-50/80"],
+.dark-mode [class*="from-sky-50/80"],
+.dark-mode [class*="from-amber-50/80"],
+.dark-mode [class*="from-sage-50/80"],
+.dark-mode [class*="from-red-50/80"] {
+  background: rgba(30, 41, 59, 0.4) !important;
+}
+
+/* Popup FAB tooltips */
+.dark-mode .bg-white\/90 {
+  background-color: rgba(30, 41, 59, 0.9) !important;
+  color: var(--site-foreground) !important;
+}
+
+
+/* Glassmorphism utility */
+.glass {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.dark-mode .glass {
+  background: rgba(30, 41, 59, 0.6);
+  border-color: rgba(100, 116, 139, 0.2);
+}
+
+/* Shimmer loading effect */
+.shimmer {
+  background: linear-gradient(90deg, transparent 25%, rgba(255, 255, 255, 0.4) 50%, transparent 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2s linear infinite;
+}
+
+/* Floating orb styles */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.4;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.dark-mode .orb {
+  opacity: 0.15;
+}
+
+/* Gradient text utility */
+.gradient-text {
+  background: linear-gradient(135deg, #568456, #8b5cf6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Animated gradient background */
+.animated-gradient {
+  background: linear-gradient(-45deg, #f4f7f4, #f5f3ff, #fdfbf7, #ede9fe);
+  background-size: 400% 400%;
+  animation: gradient-shift 15s ease infinite;
+}
+
+.dark-mode .animated-gradient {
+  background: linear-gradient(-45deg, #0f1419, #1a1025, #141a1f, #0f1419);
+  background-size: 400% 400%;
+}
+
+/* Confetti */
+.confetti-piece {
+  position: fixed;
+  top: -10px;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  animation: confetti-fall 3s ease-in forwards;
+  z-index: 100;
+  pointer-events: none;
+}
