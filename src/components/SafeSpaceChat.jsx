@@ -97,7 +97,7 @@ const getAIResponse = (userMessage, mood) => {
     return response
 }
 
-// OpenRouter Integration
+// OpenRouter Integration - Loaded dynamically from Vite environment
 const OPENROUTER_API_KEY = import.meta.env.VITE_OPENROUTER_API_KEY;
 
 const fetchAIResponse = async (userMessage, mood, previousMessages = []) => {
