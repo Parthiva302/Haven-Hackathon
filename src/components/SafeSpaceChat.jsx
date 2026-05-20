@@ -97,6 +97,64 @@ const getAIResponse = (userMessage, mood) => {
     return response
 }
 
+// OpenRouter Integration
+const OPENROUTER_API_KEY = import.meta.env.VITE_OPENROUTER_API_KEY;
+
+const fetchAIResponse = async (userMessage, mood, previousMessages = []) => {
+    try {
+        if (!OPENROUTER_API_KEY) {
+            console.warn("OpenRouter API key is missing! Please configure VITE_OPENROUTER_API_KEY in your .env file or deployment settings. Falling back to offline model.");
+            return getAIResponse(userMessage, mood);
+        }
+        const systemPrompt = `You are the AI companion for HeartLink, a safe space and mental wellness platform that helps users stay emotionally connected, express gratitude, release heavy thoughts, and practice mindfulness.
+The user is currently feeling ${mood || 'default'}.
+Be warm, deeply empathetic, supportive, active-listening, and completely non-judgmental. Keep your responses relatively concise, engaging, and comforting (typically 2-4 sentences). Feel free to use warm emojis like 🌿, 💙, 🫂, ✨, 🧘, 🎉, 💜.
+Important: If the user indicates self-harm or a crisis (e.g. hurting themselves, suicide), gently but clearly encourage them to connect with a professional or contact crisis resources (like calling or texting 988, or texting HOME to 741741).`;
+
+        // Format conversational history for the LLM
+        // We take the last 10 messages to keep context
+        const history = previousMessages.slice(-10).map(msg => ({
+            role: msg.sender === 'user' ? 'user' : 'assistant',
+            content: msg.text
+        }));
+
+        const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${OPENROUTER_API_KEY}`,
+                "HTTP-Referer": "http://localhost:5173",
+                "X-Title": "HeartLink Safe Space"
+            },
+            body: JSON.stringify({
+                model: "google/gemini-2.5-flash",
+                messages: [
+                    { role: "system", content: systemPrompt },
+                    ...history,
+                    { role: "user", content: userMessage }
+                ],
+                temperature: 0.7,
+                max_tokens: 250
+            })
+        });
+
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+
+        const data = await response.json();
+        if (data.choices && data.choices[0] && data.choices[0].message) {
+            return data.choices[0].message.content.trim();
+        } else {
+            throw new Error("Invalid response format from OpenRouter");
+        }
+    } catch (error) {
+        console.error("OpenRouter API Error:", error);
+        // Fallback to local supportive generator in case of network/key errors
+        return getAIResponse(userMessage, mood);
+    }
+};
+
 // Format timestamp
 const formatTime = (date) => {
     return date.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true })
@@ -155,33 +213,47 @@ export default function SafeSpaceChat({ isDark }) {
     }, [messages])
 
     // Handle send message
-    const handleSendMessage = (e) => {
+    const handleSendMessage = async (e) => {
         e.preventDefault()
-        if (!inputValue.trim()) return
+        const userText = inputValue.trim()
+        if (!userText) return
 
         // Add user message
         const userMessage = {
             id: Date.now(),
-            text: inputValue,
+            text: userText,
             sender: 'user',
             timestamp: new Date(),
         }
 
-        setMessages(prev => [...prev, userMessage])
+        const updatedMessages = [...messages, userMessage]
+        setMessages(updatedMessages)
         setInputValue('')
         setIsTyping(true)
 
-        // Simulate AI thinking and response
-        setTimeout(() => {
+        try {
+            // Get actual response from OpenRouter
+            const responseText = await fetchAIResponse(userText, selectedMood, messages)
             const aiResponse = {
                 id: Date.now() + 1,
-                text: getAIResponse(inputValue, selectedMood),
+                text: responseText,
                 sender: 'ai',
                 timestamp: new Date(),
             }
             setMessages(prev => [...prev, aiResponse])
+        } catch (error) {
+            console.error("Failed to get chat response:", error)
+            const fallbackText = getAIResponse(userText, selectedMood)
+            const aiResponse = {
+                id: Date.now() + 1,
+                text: fallbackText,
+                sender: 'ai',
+                timestamp: new Date(),
+            }
+            setMessages(prev => [...prev, aiResponse])
+        } finally {
             setIsTyping(false)
-        }, 1000 + Math.random() * 1500)
+        }
     }
 
     // Clear chat
